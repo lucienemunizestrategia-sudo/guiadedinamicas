@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guia de Dinâmicas e Desafios Práticos | Prospera Rio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================
+       Padrão Visual — Prospera Rio
+       Paleta oficial
+       --azul-principal: #092040;
+       --azul-secundaria: #00B7D7;
+       --amarelo-acento: #ECC203;
+       --cinza-neutro:   #EFF1F3;
+       --azul-escuro:    #021738;
+       --branco:         #FFFFFF;
+       ===================================== */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --azul-principal: #092040;
+      --azul-secundaria: #00B7D7;
+      --amarelo-acento: #ECC203;
+      --cinza-neutro: #EFF1F3;
+      --azul-escuro: #021738;
+      --branco: #FFFFFF;
+      --verde-sucesso: #10b981;
+      --laranja-energia: #f97316;
+      --sombra-card: 0 4px 20px rgba(0,0,0,0.08);
+      --sombra-profunda: 0 10px 40px rgba(9,32,64,0.25);
+      --radius-lg: 12px; 
+      --radius-xl: 16px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--cinza-neutro);
+      color: var(--azul-escuro);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 20px;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Cabeçalho */
+    .header {
+      background: linear-gradient(135deg, var(--azul-principal) 0%, var(--azul-secundaria) 100%);
+      color: var(--branco);
+      padding: 48px 32px;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      margin-bottom: 40px;
+      box-shadow: var(--sombra-profunda);
+    }
+
+    .logo-container { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .logo { max-width: 200px; height: auto; }
+
+    .location-text {
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 3px; color: var(--amarelo-acento);
+      text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+    }
+
+    .header h1 {
+      font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .header p { font-size: 1.125rem; opacity: 0.95; }
+
+    /* Cartões principais */
+    .cronograma-card {
+      background: var(--branco);
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 28px;
+      box-shadow: var(--sombra-card);
+      border-left: 6px solid var(--laranja-energia);
+    }
+
+    .cronograma-card h2 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 700; color: var(--azul-principal); margin-bottom: 16px;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 12px; }
+    .timeline-item { display: flex; align-items: center; gap: 18px; padding: 14px; background: var(--cinza-neutro); border-radius: 8px; }
+    .timeline-tempo { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--azul-secundaria); min-width: 90px; font-size: 1rem; }
+    .timeline-atividade { flex: 1; font-size: 1.02rem; color: var(--azul-escuro); }
+
+    /* Grade de dinâmicas */
+    .dinamicas-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
+
+    .dinamica-card { background: var(--branco); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--sombra-card); }
+
+    .dinamica-header { background: var(--azul-principal); color: var(--branco); padding: 24px; display: flex; align-items: center; gap: 22px; }
+
+    .dinamica-numero {
+      background: var(--amarelo-acento); color: var(--azul-principal); width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-size: 1.75rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .dinamica-info h3 { font-family: 'Montserrat', sans-serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
+
+    .dinamica-meta { display: flex; gap: 18px; font-size: 0.95rem; opacity: 0.95; margin-top: 8px; flex-wrap: wrap; }
+    .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+    .meta-label { font-weight: 700; }
+
+    .dinamica-content { padding: 26px; }
+
+    .secao { margin-bottom: 24px; }
+    .secao:last-child { margin-bottom: 0; }
+
+    .secao h4 {
+      font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--azul-principal);
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 3px solid var(--azul-secundaria);
+    }
+
+    .secao p { font-size: 1.02rem; line-height: 1.8; margin-bottom: 12px; color: var(--azul-escuro); }
+
+    /* Listas */
+    .lista-numerada { list-style: none; counter-reset: item; padding: 0; }
+    .lista-numerada li { counter-increment: item; padding: 10px 0 10px 42px; position: relative; font-size: 1.02rem; line-height: 1.7; border-bottom: 1px solid var(--cinza-neutro); }
+    .lista-numerada li:last-child { border-bottom: none; }
+    .lista-numerada li:before {
+      content: counter(item);
+      position: absolute; left: 0; top: 6px; background: var(--azul-secundaria); color: var(--branco);
+      width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: 'Montserrat', sans-serif;
+    }
+
+    .lista-bullets { list-style: none; padding: 0; }
+    .lista-bullets li { padding: 8px 0 8px 28px; position: relative; font-size: 1rem; line-height: 1.7; }
+    .lista-bullets li:before {
+      content: ""; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--azul-secundaria);
+    }
+
+    /* Caixas de destaque / materiais */
+    .destaque-box { background: linear-gradient(135deg, #FFF9E6 0%, var(--branco) 100%); padding: 18px; border-radius: 10px; border-left: 4px solid var(--amarelo-acento); margin: 18px 0; }
+    .destaque-box strong { color: var(--azul-principal); font-weight: 700; display: block; margin-bottom: 8px; font-size: 1.06rem; }
+
+    .materiais-necessarios { background: #F0F9FC; padding: 18px; border-radius: 10px; border-left: 4px solid var(--azul-secundaria); }
+    .materiais-necessarios h5 { font-family: 'Montserrat', sans-serif; font-size: 1.06rem; font-weight: 700; color: var(--azul-principal); margin-bottom: 10px; }
+
+    .alerta-importante { background: var(--laranja-energia); color: var(--branco); padding: 18px; border-radius: 10px; margin: 18px 0; }
+    .alerta-importante strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 1.06rem; margin-bottom: 6px; }
+
+    /* Bloco de dicas do facilitador */
+    .dicas-facilitador {
+      background: var(--azul-principal); color: var(--branco); padding: 28px; border-radius: var(--radius-lg);
+      margin: 32px 0; box-shadow: var(--sombra-profunda);
+    }
+    .dicas-facilitador h3 { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 18px; }
+    .dicas-facilitador ul { list-style: none; padding: 0; }
+    .dicas-facilitador li { padding: 10px 0 10px 28px; position: relative; font-size: 1.02rem; line-height: 1.7; }
+    .dicas-facilitador li:before { content: ""; position: absolute; left: 0; top: 12px; width: 10px; height: 10px; border-radius: 2px; background: var(--amarelo-acento); }
+
+    /* Botões de ação */
+    .action-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+    .btn { padding: 14px 28px; border: none; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: all 0.25s; }
+    .btn:focus-visible { outline: 3px solid var(--amarelo-acento); outline-offset: 2px; }
+    .btn-primary { background: var(--amarelo-acento); color: var(--azul-principal); box-shadow: 0 4px 15px rgba(236,194,3,0.25); }
+    .btn-primary:hover { filter: brightness(0.95); transform: translateY(-2px); }
+    .btn-secondary { background: var(--azul-secundaria); color: var(--branco); }
+    .btn-secondary:hover { background: var(--azul-principal); transform: translateY(-2px); }
+
+    /* Print */
+    @media print {
+      body { background: var(--branco); padding: 0; }
+      .header { box-shadow: none; border-radius: 0; }
+      .action-buttons { display: none !important; }
+      .container { max-width: 100%; }
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .header h1 { font-size: 2rem; }
+      .dinamica-header { flex-direction: column; text-align: center; }
+      .timeline-item { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header" role="banner">
+      <div class="logo-container">
+        <img class="logo" src="https://lh3.googleusercontent.com/d/1x5sNkC9vd7CI78y0xdkWvgoadxPEMcIf=w800" alt="Logomarca Prospera Rio" />
+        <div class="location-text">MARÉ · JACAREZINHO</div>
+      </div>
+      <h1>Guia de Dinâmicas e Desafios Práticos</h1>
+      <p>Roteiro estruturado para aplicação das atividades do seminário.</p>
+    </header>
+
+    <section class="cronograma-card" aria-labelledby="cronograma-titulo">
+      <h2 id="cronograma-titulo">Cronograma Sugerido (4 horas)</h2>
+      <div class="timeline" role="list">
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">0:00 – 0:15</div>
+          <div class="timeline-atividade"><strong>Boas-vindas e Quebra-gelo</strong> — Apresentações e expectativas</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">0:15 – 0:30</div>
+          <div class="timeline-atividade"><strong>Dinâmica 1</strong> — Quiz "Que Empreendedor Sou Eu?"</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">0:30 – 1:15</div>
+          <div class="timeline-atividade"><strong>Bloco Teórico</strong> — Mitos e verdades + validação de ideias</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">1:15 – 1:30</div>
+          <div class="timeline-atividade"><strong>Intervalo</strong></div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">1:30 – 2:00</div>
+          <div class="timeline-atividade"><strong>Dinâmica 2</strong> — Desafio de Venda de 1 Minuto</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">2:00 – 2:45</div>
+          <div class="timeline-atividade"><strong>Dinâmica 3</strong> — Oficina Criativa: Nome e Logo</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">2:45 – 3:15</div>
+          <div class="timeline-atividade"><strong>Dinâmica 4</strong> — Simulação Financeira em Grupo</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">3:15 – 3:50</div>
+          <div class="timeline-atividade"><strong>Dinâmica 5</strong> — Shark Tank da Sala (pitches)</div>
+        </div>
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-tempo">3:50 – 4:00</div>
+          <div class="timeline-atividade"><strong>Encerramento</strong> — Próximos passos e certificados</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="dinamicas-grid">
+      <!-- DINÂMICA 1 -->
+      <article class="dinamica-card" aria-labelledby="d1-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">1</div>
+          <div class="dinamica-info">
+            <h3 id="d1-titulo">Quiz: Que Empreendedor Sou Eu?</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 15 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Individual</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Autoconhecimento</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Estimular reflexão sobre perfil empreendedor, identificando forças naturais e pontos de desenvolvimento por meio de um quiz simples.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Envie o link do quiz para os celulares ou projete e conduza coletivamente.</li>
+              <li>Explique: não há certo ou errado; o foco é autoconhecimento.</li>
+              <li>Conceda 10 minutos para respostas individuais.</li>
+              <li>Peça para levantarem a mão conforme o resultado: Visionário, Estrategista, Executor ou Conector.</li>
+              <li>Comente cada perfil com exemplos de referência.</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Link do quiz ou projetor.</li>
+              <li>Conexão de internet ativa.</li>
+              <li>Impressão de resultados (opcional).</li>
+            </ul>
+          </div>
+          <div class="destaque-box">
+            <strong>Dica do Facilitador</strong>
+            <p>Valorize todos os perfis. Reforce que qualquer perfil pode empreender com sucesso.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- DINÂMICA 2 -->
+      <article class="dinamica-card" aria-labelledby="d2-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">2</div>
+          <div class="dinamica-info">
+            <h3 id="d2-titulo">Desafio de Venda de 1 Minuto</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 30 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Duplas</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Comunicação</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Desenvolver habilidades de comunicação e venda por meio de simulações rápidas e práticas.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Divida a turma em duplas.</li>
+              <li>Distribua um objeto aleatório por dupla (caneta, caderno, garrafa de água...).</li>
+              <li>Cada pessoa tem 1 minuto para argumentar e vender o objeto ao colega.</li>
+              <li>O colega avalia: o que funcionou? O que melhorar?</li>
+              <li>Inverta os papéis e repita.</li>
+              <li>Peça 2–3 apresentações para toda a turma.</li>
+              <li>Debata: o que torna uma venda convincente?</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Objetos do dia a dia (1 por dupla).</li>
+              <li>Cronômetro (celular).</li>
+              <li>Lista de duplas.</li>
+            </ul>
+          </div>
+          <div class="alerta-importante">
+            <strong>Atenção</strong>
+            <p>Crie um ambiente seguro e respeitoso. Erros fazem parte do aprendizado.</p>
+          </div>
+          <div class="destaque-box">
+            <strong>Pontos para Discussão</strong>
+            <p>Contato visual, entusiasmo, benefícios claros, linguagem simples, chamada para ação.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- DINÂMICA 3 -->
+      <article class="dinamica-card" aria-labelledby="d3-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">3</div>
+          <div class="dinamica-info">
+            <h3 id="d3-titulo">Oficina Criativa: Nome e Logo</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 45 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Grupos de 4</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Identidade Visual</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Ensinar fundamentos práticos de branding, criando nomes e rascunhos de logos para ideias de negócio.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Forme grupos de 4 pessoas.</li>
+              <li>Definam uma ideia de negócio (real do grupo ou fictícia).</li>
+              <li>Fase 1 (15 min): Brainstorm de nomes; cada pessoa sugere 3; votem no melhor.</li>
+              <li>Critérios: fácil de falar/lembrar/escrever, representa o negócio, único.</li>
+              <li>Fase 2 (20 min): Rascunho de logo no papel ou no Canva.</li>
+              <li>Fase 3 (10 min): Apresentação de 2 minutos por grupo.</li>
+              <li>Feedback da turma: clareza, adequação e sugestões.</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Folhas A4 ou cartolina.</li>
+              <li>Canetas e lápis de cor.</li>
+              <li>Computadores/tablets com Canva (se houver).</li>
+              <li>Exemplos de logos para discussão.</li>
+            </ul>
+          </div>
+          <div class="destaque-box">
+            <strong>Exemplos para Debater</strong>
+            <p>Marcas de alta memorabilidade: simplicidade, contraste e adaptabilidade.</p>
+          </div>
+          <div class="alerta-importante">
+            <strong>Importante</strong>
+            <p>O primeiro logo não precisa ser perfeito. Muitas marcas evoluem ao longo do tempo.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- DINÂMICA 4 -->
+      <article class="dinamica-card" aria-labelledby="d4-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">4</div>
+          <div class="dinamica-info">
+            <h3 id="d4-titulo">Simulação Financeira: Quanto Custa?</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 30 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Grupos de 3–4</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Educação Financeira</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Ensinar planejamento financeiro básico por meio de uma simulação prática de custos e preços.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Apresente um negócio exemplo (ex.: brigadeiros gourmet).</li>
+              <li>Distribua cenários por grupo (camisetas, aulas on-line, etc.).</li>
+              <li>Calculem com o simulador ou planilha: materiais e custos; preço ideal; unidades para lucrar.</li>
+              <li>Apresentação rápida dos resultados (3 minutos por grupo).</li>
+              <li>Debate: o que surpreendeu? Diferença entre faturamento e lucro.</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Simulador de custos (digital ou impresso).</li>
+              <li>Cenários impressos.</li>
+              <li>Calculadoras (ou celulares).</li>
+              <li>Quadro/flip chart.</li>
+            </ul>
+          </div>
+          <div class="destaque-box">
+            <strong>Conceitos-Chave</strong>
+            <p><strong>Custo Fixo × Variável</strong>; <strong>Margem de Lucro</strong> mínima sugerida de 30%; <strong>Ponto de Equilíbrio</strong>.</p>
+          </div>
+          <div class="alerta-importante">
+            <strong>Momento de Realidade</strong>
+            <p>Planejamento financeiro é essencial. Muitos negócios quebram por falta de controle, não por falta de clientes.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- DINÂMICA 5 -->
+      <article class="dinamica-card" aria-labelledby="d5-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">5</div>
+          <div class="dinamica-info">
+            <h3 id="d5-titulo">Shark Tank da Sala</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 35 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Individual</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Apresentação</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Aplicar o roteiro de pitch em apresentações reais, desenvolvendo confiança e recebendo feedback estruturado.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Explique o formato: 2 minutos por apresentação.</li>
+              <li>Selecione 5–6 voluntários (ou sorteio).</li>
+              <li>Monte uma bancada de jurados (3–4 alunos).</li>
+              <li>Apresentação seguindo o roteiro de pitch.</li>
+              <li>Sinalize 30 segundos finais e encerrar o tempo.</li>
+              <li>Perguntas dos jurados (1 minuto).</li>
+              <li>Feedback construtivo e votação final da turma.</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Cronômetro visível.</li>
+              <li>Arranjo de sala tipo palco.</li>
+              <li>Fichas de avaliação (opcional).</li>
+              <li>Prêmio simbólico.</li>
+              <li>Roteiro do pitch impresso.</li>
+            </ul>
+          </div>
+          <div class="destaque-box">
+            <strong>Perguntas Sugeridas aos Jurados</strong>
+            <p>"Quanto custa começar?", "Quem são os concorrentes?", "Por que comprariam de você?", "Qual o preço?", "Como divulgar?", "Já vendeu para alguém?"</p>
+          </div>
+          <div class="alerta-importante">
+            <strong>Regra de Ouro</strong>
+            <p>Feedback sempre construtivo. Use a técnica: "Gostei de..." e "Você pode melhorar..."</p>
+          </div>
+          <div class="secao">
+            <h4>Critérios de Avaliação</h4>
+            <ul class="lista-bullets">
+              <li><strong>Clareza:</strong> a ideia é compreensível?</li>
+              <li><strong>Confiança:</strong> transmite credibilidade?</li>
+              <li><strong>Completude:</strong> problema, solução, modelo de receita.</li>
+              <li><strong>Tempo:</strong> respeito ao limite de 2 minutos.</li>
+              <li><strong>Persuasão:</strong> eu compraria ou investiria?</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- DINÂMICA EXTRA -->
+      <article class="dinamica-card" aria-labelledby="dextra-titulo">
+        <div class="dinamica-header">
+          <div class="dinamica-numero">+</div>
+          <div class="dinamica-info">
+            <h3 id="dextra-titulo">Mapa Mental Colaborativo (Extra)</h3>
+            <div class="dinamica-meta">
+              <span class="meta-item"><span class="meta-label">Duração:</span> 20 minutos</span>
+              <span class="meta-item"><span class="meta-label">Formato:</span> Coletivo</span>
+              <span class="meta-item"><span class="meta-label">Objetivo:</span> Brainstorm</span>
+            </div>
+          </div>
+        </div>
+        <div class="dinamica-content">
+          <div class="secao">
+            <h4>Objetivo da Dinâmica</h4>
+            <p>Construir um mapa visual com as ideias da turma, estimulando conexões e parcerias.</p>
+          </div>
+          <div class="secao">
+            <h4>Como Aplicar</h4>
+            <ol class="lista-numerada">
+              <li>Monte uma cartolina grande ou use quadro branco.</li>
+              <li>No centro: "IDEIAS DE NEGÓCIO".</li>
+              <li>Distribua post-its por categoria (Produtos, Serviços, Digital, Social).</li>
+              <li>Pessoas colam suas ideias e criam conexões com linhas.</li>
+              <li>Foto final do mapa para registro e compartilhamento.</li>
+            </ol>
+          </div>
+          <div class="materiais-necessarios">
+            <h5>Materiais Necessários</h5>
+            <ul class="lista-bullets">
+              <li>Cartolina grande ou papel pardo.</li>
+              <li>Post-its de cores variadas.</li>
+              <li>Canetas coloridas e fita adesiva.</li>
+              <li>Celular para registro.</li>
+            </ul>
+          </div>
+          <div class="destaque-box">
+            <strong>Variação Digital</strong>
+            <p>Se houver acesso, utilize Miro, Jamboard ou Padlet para colaboração em tempo real.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="dicas-facilitador" aria-labelledby="dicas-titulo">
+      <h3 id="dicas-titulo">Dicas Gerais para o Facilitador</h3>
+      <ul>
+        <li><strong>Energia importa:</strong> seu entusiasmo contagia.</li>
+        <li><strong>Gestão do tempo:</strong> use cronômetro visível e avise faltando 5 minutos.</li>
+        <li><strong>Inclusão:</strong> estimule participação de todos, chame pelo nome.</li>
+        <li><strong>Erro produtivo:</strong> normalize o erro como etapa de aprendizado.</li>
+        <li><strong>Realidade local:</strong> traga exemplos próximos do público.</li>
+        <li><strong>Flexibilidade:</strong> adapte ou avance se algo não funcionar.</li>
+        <li><strong>Registro visual:</strong> fotografe atividades-chave.</li>
+        <li><strong>Feedback contínuo:</strong> cheque entendimento com perguntas simples.</li>
+        <li><strong>Valorização:</strong> toda ideia pode ser lapidada.</li>
+        <li><strong>Fechamento forte:</strong> recapitule, aponte próximos passos e motive.</li>
+      </ul>
+    </section>
+
+    <section class="cronograma-card" aria-labelledby="checklist-titulo">
+      <h2 id="checklist-titulo">Checklist do Facilitador — Preparação</h2>
+      <div class="secao">
+        <h4>1 Dia Antes</h4>
+        <ul class="lista-bullets">
+          <li>Imprimir materiais necessários.</li>
+          <li>Testar links e acessos digitais (quiz, simulador).</li>
+          <li>Preparar prêmios e certificados.</li>
+          <li>Confirmar equipamentos: projetor, som, internet.</li>
+          <li>Separar materiais de escritório (post-its, canetas).</li>
+          <li>Organizar o ambiente (mesas e cadeiras).</li>
+        </ul>
+      </div>
+      <div class="secao">
+        <h4>No Dia — Antes de Começar</h4>
+        <ul class="lista-bullets">
+          <li>Chegar 30 minutos antes.</li>
+          <li>Testar a tecnologia.</li>
+          <li>Organizar materiais por estação.</li>
+          <li>Preparar lista de presença.</li>
+          <li>Deixar água e café disponíveis.</li>
+          <li>Música ambiente opcional na chegada.</li>
+        </ul>
+      </div>
+      <div class="secao">
+        <h4>Durante o Seminário</h4>
+        <ul class="lista-bullets">
+          <li>Controlar o tempo de cada bloco.</li>
+          <li>Anotar dúvidas recorrentes.</li>
+          <li>Registrar fotos de momentos-chave.</li>
+          <li>Observar quem precisa de apoio extra.</li>
+          <li>Manter energia com pausas estratégicas.</li>
+        </ul>
+      </div>
+      <div class="secao">
+        <h4>Após o Seminário</h4>
+        <ul class="lista-bullets">
+          <li>Coletar feedbacks (formulário rápido).</li>
+          <li>Compartilhar fotos e materiais de apoio.</li>
+          <li>Enviar certificados.</li>
+          <li>Criar grupo de continuidade.</li>
+          <li>Agendar follow-up em 30 dias.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="alerta-importante" style="background: var(--verde-sucesso);" aria-live="polite">
+      <strong>Lembrete Final</strong>
+      <p>O objetivo é inspirar com ferramentas práticas e atitude empreendedora. Você está plantando sementes.</p>
+    </section>
+
+    <div class="action-buttons">
+      <button class="btn btn-primary" onclick="window.print()">Imprimir Guia Completo</button>
+      <button class="btn btn-secondary" onclick="salvarGuia()">Salvar Checklist (.txt)</button>
+    </div>
+  </div>
+
+  <script>
+    // Gera um arquivo .txt com o resumo prático do guia
+    function salvarGuia() {
+      let conteudo = 'GUIA DE DINÂMICAS E DESAFIOS PRÁTICOS\n';
+      conteudo += 'SEMINÁRIO — PROSPERA RIO\n';
+      conteudo += '='.repeat(70) + '\n\n';
+
+      conteudo += 'CRONOGRAMA SUGERIDO (4 HORAS)\n';
+      conteudo += '-'.repeat(70) + '\n';
+      conteudo += '0:00 - 0:15 | Boas-vindas e Quebra-gelo\n';
+      conteudo += '0:15 - 0:30 | Dinâmica 1 — Quiz\n';
+      conteudo += '0:30 - 1:15 | Bloco Teórico — Validação de ideias\n';
+      conteudo += '1:15 - 1:30 | Intervalo\n';
+      conteudo += '1:30 - 2:00 | Dinâmica 2 — Desafio de Venda\n';
+      conteudo += '2:00 - 2:45 | Dinâmica 3 — Nome e Logo\n';
+      conteudo += '2:45 - 3:15 | Dinâmica 4 — Simulação Financeira\n';
+      conteudo += '3:15 - 3:50 | Dinâmica 5 — Pitches\n';
+      conteudo += '3:50 - 4:00 | Encerramento\n\n';
+
+      conteudo += '='.repeat(70) + '\n';
+      conteudo += 'CHECKLIST DO FACILITADOR\n';
+      conteudo += '='.repeat(70) + '\n\n';
+
+      conteudo += '1 DIA ANTES:\n';
+      conteudo += '[ ] Imprimir materiais\n';
+      conteudo += '[ ] Testar links e acessos\n';
+      conteudo += '[ ] Preparar certificados\n';
+      conteudo += '[ ] Confirmar equipamentos\n';
+      conteudo += '[ ] Separar materiais de escritório\n';
+      conteudo += '[ ] Organizar ambiente\n\n';
+
+      conteudo += 'NO DIA — ANTES:\n';
+      conteudo += '[ ] Chegar 30 min antes\n';
+      conteudo += '[ ] Testar tecnologia\n';
+      conteudo += '[ ] Organizar materiais\n';
+      conteudo += '[ ] Lista de presença\n';
+      conteudo += '[ ] Água e café disponíveis\n\n';
+
+      conteudo += 'DURANTE:\n';
+      conteudo += '[ ] Controlar tempo\n';
+      conteudo += '[ ] Anotar dúvidas\n';
+      conteudo += '[ ] Fotografar momentos-chave\n';
+      conteudo += '[ ] Apoiar quem precisar\n\n';
+
+      conteudo += 'APÓS:\n';
+      conteudo += '[ ] Coletar feedbacks\n';
+      conteudo += '[ ] Compartilhar materiais\n';
+      conteudo += '[ ] Enviar certificados\n';
+      conteudo += '[ ] Grupo de continuidade\n';
+      conteudo += '[ ] Follow-up em 30 dias\n\n';
+
+      conteudo += '='.repeat(70) + '\n';
+      conteudo += 'Prospera Rio — Maré e Jacarezinho\n';
+      conteudo += 'WhatsApp: (21) 97515-0995\n';
+      conteudo += 'Data: ' + new Date().toLocaleDateString('pt-BR') + '\n';
+
+      const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'guia-dinamicas-prospera-rio.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      alert('Checklist salvo com sucesso.');
+    }
+  </script>
+</body>
+</html>
